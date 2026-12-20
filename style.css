@@ -1,0 +1,204 @@
+/* Base */
+:root {
+  --bg: #000;
+  --key: #2b2d31;
+  --fn: #8e9299;
+  --op: #1fb8a6;
+  --txt: #fff
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--txt);
+  overflow: hidden;
+  font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important
+  }
+}
+
+/* Calculator */
+#app {
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 16px)
+}
+
+#display {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 10px 14px;
+  font-weight: 300;
+  font-size: 84px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums
+}
+
+#keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px
+}
+
+#keys button {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 24px;
+  background: var(--key);
+  color: var(--txt);
+  font: 400 32px/1 inherit;
+  font-family: inherit;
+  transition: filter .12s
+}
+
+#keys button.fn {
+  background: var(--fn);
+  color: #000;
+  font-size: 27px
+}
+
+#keys button.op {
+  background: var(--op);
+  font-size: 38px
+}
+
+#keys button.op.on {
+  background: #fff;
+  color: var(--op)
+}
+
+#keys button.wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  text-align: left;
+  padding-left: 34px
+}
+
+#keys button:active {
+  filter: brightness(1.45)
+}
+
+/* Hidden settings panel */
+#set {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 5;
+  -webkit-user-select: auto;
+  user-select: auto
+}
+
+#set.open {
+  display: flex
+}
+
+#set .box {
+  width: 100%;
+  max-width: 380px;
+  background: #17181b;
+  border: 1px solid #2f3136;
+  border-radius: 18px;
+  padding: 20px
+}
+
+#set h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 600
+}
+
+#set p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #a3a7ae
+}
+
+#set label {
+  display: block;
+  font-size: 13px;
+  color: #a3a7ae;
+  margin: 12px 0 5px
+}
+
+#set select,
+#set input[type=text] {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #3a3d44;
+  background: #0c0d0f;
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit
+}
+
+#set .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 15px
+}
+
+#set input[type=checkbox] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--op)
+}
+
+#prev {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #0c0d0f;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums
+}
+
+#prev b {
+  font-weight: 600;
+  color: var(--op)
+}
+
+#done {
+  margin-top: 16px;
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--op);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit
+}

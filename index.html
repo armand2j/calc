@@ -1,192 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<title>Calculator</title>
-<meta name="claude:search" content="A dark, full-screen phone-style calculator with large rounded keys. It works as a normal four-function calculator. A hidden settings panel, opened by tapping the display three times, can make the equals key show a preset number or the current date and time, for a magic trick number force.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Calculator">
-<meta name="theme-color" content="#000000">
-<style>
-:root{--bg:#000;--key:#2b2d31;--fn:#8e9299;--op:#1fb8a6;--txt:#fff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hidden;
-  font-family:-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;
-  -webkit-user-select:none;user-select:none;touch-action:manipulation}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <title>Calculator</title>
+  <meta name="claude:search"
+    content="A dark, full-screen phone-style calculator with large rounded keys. It works as a normal four-function calculator. A hidden settings panel, opened by tapping the display three times, can make the equals key show a preset number or the current date and time, for a magic trick number force.">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calculator">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<style>
-#app{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 16px)}
-#display{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 14px;
-  font-weight:300;font-size:84px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-#keys button{aspect-ratio:1;border:0;border-radius:24px;background:var(--key);color:var(--txt);
-  font:400 32px/1 inherit;font-family:inherit;transition:filter .12s}
-#keys button.fn{background:var(--fn);color:#000;font-size:27px}
-#keys button.op{background:var(--op);font-size:38px}
-#keys button.op.on{background:#fff;color:var(--op)}
-#keys button.wide{grid-column:span 2;aspect-ratio:auto;text-align:left;padding-left:34px}
-#keys button:active{filter:brightness(1.45)}
-</style>
-<div id="app">
-  <div id="display">0</div>
-  <div id="keys">
-    <button class="fn" data-k="ac">AC</button><button class="fn" data-k="neg">±</button><button class="fn" data-k="pct">%</button><button class="op" data-k="/">÷</button>
-    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*">×</button>
-    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="-">−</button>
-    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
-    <button class="wide" data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="=">=</button>
-  </div>
-</div>
-
-<style>
-#set{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:20px;z-index:5;
-  -webkit-user-select:auto;user-select:auto}
-#set.open{display:flex}
-#set .box{width:100%;max-width:380px;background:#17181b;border:1px solid #2f3136;border-radius:18px;padding:20px}
-#set h2{margin:0 0 4px;font-size:19px;font-weight:600}
-#set p{margin:0 0 14px;font-size:13px;line-height:1.4;color:#a3a7ae}
-#set label{display:block;font-size:13px;color:#a3a7ae;margin:12px 0 5px}
-#set select,#set input[type=text]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3a3d44;background:#0c0d0f;color:#fff;font-size:16px;font-family:inherit}
-#set .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:15px}
-#set input[type=checkbox]{width:22px;height:22px;accent-color:var(--op)}
-#prev{margin-top:14px;padding:11px 12px;border-radius:10px;background:#0c0d0f;font-size:15px;font-variant-numeric:tabular-nums}
-#prev b{font-weight:600;color:var(--op)}
-#done{margin-top:16px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--op);color:#fff;font-size:16px;font-weight:600;font-family:inherit}
-</style>
-<div id="set">
-  <div class="box">
-    <h2>Force settings</h2>
-    <p>While the force is on, pressing = after any operation shows your number instead of the real answer. Tap the display three times to open this panel.</p>
-    <div class="row"><span>Force on</span><input type="checkbox" id="armed"></div>
-    <label for="mode">Number to show</label>
-    <select id="mode">
-      <option value="date">Current date and time</option>
-      <option value="fixed">Fixed number</option>
-    </select>
-    <div id="dateOpts">
-      <label for="fmt">Format</label>
-      <select id="fmt">
-        <option value="DDMMHHmm">Day Month Hour Minute</option>
-        <option value="MMDDHHmm">Month Day Hour Minute</option>
-        <option value="DDMMYYYY">Day Month Year</option>
-        <option value="HHmm">Hour Minute</option>
-      </select>
-      <label for="clock">Clock</label>
-      <select id="clock">
-        <option value="24">24-hour</option>
-        <option value="12">12-hour</option>
-      </select>
-      <label for="offset">Minutes ahead (time to do the reveal)</label>
-      <select id="offset">
-        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-      </select>
+  <div id="app">
+    <div id="display">0</div>
+    <div id="keys">
+      <button class="fn" data-k="ac">AC</button><button class="fn" data-k="neg">±</button><button class="fn"
+        data-k="pct">%</button><button class="op" data-k="/">÷</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op"
+        data-k="*">×</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op"
+        data-k="-">−</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op"
+        data-k="+">+</button>
+      <button class="wide" data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="=">=</button>
     </div>
-    <div id="fixedOpts">
-      <label for="fixed">Your number (up to 9 digits)</label>
-      <input type="text" id="fixed" inputmode="numeric" maxlength="9" autocomplete="off">
-    </div>
-    <div id="prev"></div>
-    <button id="done" type="button">Done</button>
   </div>
-</div>
 
-<script>
-const $ = id => document.getElementById(id);
-const KEY = 'calc-force-v1';
-let cfg = {armed:true, mode:'date', fmt:'DDMMHHmm', clock:'24', offset:0, fixed:''};
-try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+  <div id="set">
+    <div class="box">
+      <h2>Force settings</h2>
+      <p>While the force is on, pressing = after any operation shows your number instead of the real answer. Tap the
+        display three times to open this panel.</p>
+      <div class="row"><span>Force on</span><input type="checkbox" id="armed"></div>
+      <label for="mode">Number to show</label>
+      <select id="mode">
+        <option value="date">Current date and time</option>
+        <option value="fixed">Fixed number</option>
+      </select>
+      <div id="dateOpts">
+        <label for="fmt">Format</label>
+        <select id="fmt">
+          <option value="DDMMHHmm">Day Month Hour Minute</option>
+          <option value="MMDDHHmm">Month Day Hour Minute</option>
+          <option value="DDMMYYYY">Day Month Year</option>
+          <option value="HHmm">Hour Minute</option>
+        </select>
+        <label for="clock">Clock</label>
+        <select id="clock">
+          <option value="24">24-hour</option>
+          <option value="12">12-hour</option>
+        </select>
+        <label for="offset">Minutes ahead (time to do the reveal)</label>
+        <select id="offset">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </div>
+      <div id="fixedOpts">
+        <label for="fixed">Your number (up to 9 digits)</label>
+        <input type="text" id="fixed" inputmode="numeric" maxlength="9" autocomplete="off">
+      </div>
+      <div id="prev"></div>
+      <button id="done" type="button">Done</button>
+    </div>
+  </div>
 
-let disp = '0', acc = null, op = null, fresh = true, hadOp = false;
-
-function forceNumber() {
-  if (cfg.mode === 'fixed') return (cfg.fixed || '').replace(/\D/g, '') || '0';
-  const d = new Date(Date.now() + cfg.offset * 60000);
-  const p = n => String(n).padStart(2, '0');
-  let h = d.getHours();
-  if (cfg.clock === '12') h = h % 12 || 12;
-  const parts = {DD:p(d.getDate()), MM:p(d.getMonth() + 1), YYYY:String(d.getFullYear()), HH:p(h), mm:p(d.getMinutes())};
-  return cfg.fmt.replace(/YYYY|DD|MM|HH|mm/g, t => parts[t]);
-}
-
-function fmt(s) {
-  if (s === 'Error') return s;
-  let neg = s.startsWith('-'); if (neg) s = s.slice(1);
-  let [i, f] = s.split('.');
-  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return (neg ? '-' : '') + i + (f !== undefined ? '.' + f : '');
-}
-function numToStr(n) {
-  if (!isFinite(n)) return 'Error';
-  if (Math.abs(n) >= 1e9 || (n !== 0 && Math.abs(n) < 1e-8)) return n.toExponential(5).replace(/\.?0+e/, 'e').replace('e+', 'e');
-  return String(parseFloat(n.toPrecision(9)));
-}
-function render() {
-  const el = $('display'), t = fmt(disp);
-  el.textContent = t;
-  let size = 84; el.style.fontSize = size + 'px';
-  const max = el.clientWidth - 20;
-  while (el.scrollWidth > el.clientWidth && size > 30) { size -= 4; el.style.fontSize = size + 'px'; }
-  document.querySelectorAll('#keys .op').forEach(b => b.classList.toggle('on', fresh && op === b.dataset.k));
-}
-function calc(a, b, o) {
-  return o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : b === 0 ? NaN : a / b;
-}
-function press(k) {
-  if (disp === 'Error' && k !== 'ac') { disp = '0'; acc = null; op = null; fresh = true; hadOp = false; }
-  if (/^\d$/.test(k) || k === '.') {
-    if (fresh) { disp = k === '.' ? '0.' : k; fresh = false; }
-    else if (k === '.') { if (!disp.includes('.')) disp += '.'; }
-    else if (disp.replace(/\D/g, '').length < 9) disp = disp === '0' ? k : disp === '-0' ? '-' + k : disp + k;
-  } else if (k === 'ac') { disp = '0'; acc = null; op = null; fresh = true; hadOp = false; }
-  else if (k === 'neg') { disp = disp.startsWith('-') ? disp.slice(1) : '-' + disp; }
-  else if (k === 'pct') { disp = numToStr(parseFloat(disp) / 100); fresh = true; }
-  else if (k === '=') {
-    if (cfg.armed && hadOp) { disp = String(parseInt(forceNumber(), 10) || 0); }
-    else if (op !== null) { disp = numToStr(calc(acc, parseFloat(disp), op)); }
-    acc = null; op = null; fresh = true; hadOp = false;
-  } else {
-    if (op !== null && !fresh) disp = numToStr(calc(acc, parseFloat(disp), op));
-    acc = parseFloat(disp); op = k; fresh = true; hadOp = true;
-  }
-  render();
-}
-$('keys').addEventListener('pointerdown', e => {
-  const b = e.target.closest('button'); if (b) { e.preventDefault(); press(b.dataset.k); }
-});
-
-/* hidden settings: three quick taps on the display */
-let taps = 0, tapTimer;
-$('display').addEventListener('pointerdown', () => {
-  taps++; clearTimeout(tapTimer);
-  if (taps >= 3) { taps = 0; openSet(); } else tapTimer = setTimeout(() => taps = 0, 600);
-});
-function syncSet() {
-  $('dateOpts').style.display = cfg.mode === 'date' ? '' : 'none';
-  $('fixedOpts').style.display = cfg.mode === 'fixed' ? '' : 'none';
-  $('prev').innerHTML = cfg.armed ? 'The display will show <b>' + fmt(String(parseInt(forceNumber(), 10) || 0)) + '</b>' : 'Force is off: the calculator gives real answers.';
-}
-function openSet() {
-  $('armed').checked = cfg.armed; $('mode').value = cfg.mode; $('fmt').value = cfg.fmt;
-  $('clock').value = cfg.clock; $('offset').value = String(cfg.offset); $('fixed').value = cfg.fixed;
-  syncSet(); $('set').classList.add('open');
-}
-$('set').addEventListener('input', () => {
-  cfg.armed = $('armed').checked; cfg.mode = $('mode').value; cfg.fmt = $('fmt').value;
-  cfg.clock = $('clock').value; cfg.offset = +$('offset').value;
-  cfg.fixed = $('fixed').value.replace(/\D/g, '').slice(0, 9);
-  save(); syncSet();
-});
-$('done').addEventListener('click', () => $('set').classList.remove('open'));
-addEventListener('resize', render);
-render();
-</script>
+  <script src="script.js"></script>
 </body>
+
 </html>
