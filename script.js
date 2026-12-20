@@ -29,25 +29,26 @@ function numToStr(n) {
   return String(parseFloat(n.toPrecision(9)));
 }
 function render() {
-  const el = $('display'), t = fmt(disp);
+  const el = $('calculator-display'), t = fmt(disp);
   el.textContent = t;
   let size = 84; el.style.fontSize = size + 'px';
   const max = el.clientWidth - 20;
   while (el.scrollWidth > el.clientWidth && size > 30) { size -= 4; el.style.fontSize = size + 'px'; }
-  document.querySelectorAll('#keys .op').forEach(b => b.classList.toggle('on', fresh && op === b.dataset.k));
+  document.querySelectorAll('#calculator-keys .operator-key').forEach(b => b.classList.toggle('selected', fresh && op === b.dataset.key));
 }
 function calc(a, b, o) {
   return o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : b === 0 ? NaN : a / b;
 }
 function press(k) {
-  if (disp === 'Error' && k !== 'ac') { disp = '0'; acc = null; op = null; fresh = true; hadOp = false; }
+  if (disp === 'Error' && k !== 'clear') { disp = '0'; acc = null; op = null; fresh = true; hadOp = false; }
   if (/^\d$/.test(k) || k === '.') {
     if (fresh) { disp = k === '.' ? '0.' : k; fresh = false; }
     else if (k === '.') { if (!disp.includes('.')) disp += '.'; }
     else if (disp.replace(/\D/g, '').length < 9) disp = disp === '0' ? k : disp === '-0' ? '-' + k : disp + k;
-  } else if (k === 'ac') { disp = '0'; acc = null; op = null; fresh = true; hadOp = false; }
-  else if (k === 'neg') { disp = disp.startsWith('-') ? disp.slice(1) : '-' + disp; }
-  else if (k === 'pct') { disp = numToStr(parseFloat(disp) / 100); fresh = true; }
+  } else if (k === 'clear') { disp = '0'; acc = null; op = null; fresh = true; hadOp = false; }
+  else if (k === 'delete') { if (!fresh) { disp = disp.slice(0, -1); if (disp === '' || disp === '-') disp = '0'; } }
+  else if (k === 'negate') { disp = disp.startsWith('-') ? disp.slice(1) : '-' + disp; }
+  else if (k === 'percent') { disp = numToStr(parseFloat(disp) / 100); fresh = true; }
   else if (k === '=') {
     if (cfg.armed && hadOp) { disp = String(parseInt(forceNumber(), 10) || 0); }
     else if (op !== null) { disp = numToStr(calc(acc, parseFloat(disp), op)); }
@@ -58,40 +59,40 @@ function press(k) {
   }
   render();
 }
-$('keys').addEventListener('pointerdown', e => {
-  const b = e.target.closest('button'); if (b) { e.preventDefault(); press(b.dataset.k); }
+$('calculator-keys').addEventListener('pointerdown', e => {
+  const b = e.target.closest('button'); if (b) { e.preventDefault(); press(b.dataset.key); }
 });
 
 /* hidden settings: three quick taps on the display */
 let taps = 0, tapTimer;
-$('display').addEventListener('pointerdown', () => {
+$('calculator-display').addEventListener('pointerdown', () => {
   taps++; clearTimeout(tapTimer);
   if (taps >= 3) { taps = 0; openSet(); } else tapTimer = setTimeout(() => taps = 0, 600);
 });
 function syncSet() {
-  $('dateOpts').style.display = cfg.mode === 'date' ? '' : 'none';
-  $('fixedOpts').style.display = cfg.mode === 'fixed' ? '' : 'none';
-  $('prev').innerHTML = cfg.armed ? 'The display will show <b>' + fmt(String(parseInt(forceNumber(), 10) || 0)) + '</b>' : 'Force is off: the calculator gives real answers.';
+  $('date-options').style.display = cfg.mode === 'date' ? '' : 'none';
+  $('fixed-options').style.display = cfg.mode === 'fixed' ? '' : 'none';
+  $('settings-preview').innerHTML = cfg.armed ? 'The display will show <b>' + fmt(String(parseInt(forceNumber(), 10) || 0)) + '</b>' : 'Force is off: the calculator gives real answers.';
 }
 function openSet() {
-  $('armed').checked = cfg.armed; $('mode').value = cfg.mode; $('fmt').value = cfg.fmt;
-  $('clock').value = cfg.clock; $('offset').value = String(cfg.offset); $('fixed').value = cfg.fixed;
-  syncSet(); $('set').classList.add('open');
+  $('force-enabled').checked = cfg.armed; $('force-mode').value = cfg.mode; $('date-format').value = cfg.fmt;
+  $('clock-format').value = cfg.clock; $('minute-offset').value = String(cfg.offset); $('fixed-number').value = cfg.fixed;
+  syncSet(); $('settings').classList.add('open');
 }
-$('set').addEventListener('input', () => {
-  cfg.armed = $('armed').checked; cfg.mode = $('mode').value; cfg.fmt = $('fmt').value;
-  cfg.clock = $('clock').value; cfg.offset = +$('offset').value;
-  cfg.fixed = $('fixed').value.replace(/\D/g, '').slice(0, 9);
+$('settings').addEventListener('input', () => {
+  cfg.armed = $('force-enabled').checked; cfg.mode = $('force-mode').value; cfg.fmt = $('date-format').value;
+  cfg.clock = $('clock-format').value; cfg.offset = +$('minute-offset').value;
+  cfg.fixed = $('fixed-number').value.replace(/\D/g, '').slice(0, 9);
   save(); syncSet();
 });
-$('done').addEventListener('click', () => $('set').classList.remove('open'));
+$('settings-done').addEventListener('click', () => $('settings').classList.remove('open'));
 /* iOS Home Screen mode reports a viewport shorter than the screen (by the status bar height),
    which leaves an empty strip at the bottom. Stretch the page to the real screen height. */
 function fit() {
   const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   const portrait = innerHeight > innerWidth;
   const h = standalone && portrait ? Math.max(innerHeight, screen.height) + 'px' : '';
-  document.documentElement.style.height = document.body.style.height = $('app').style.height = h;
+  document.documentElement.style.height = document.body.style.height = $('calculator').style.height = h;
 }
 addEventListener('resize', () => { fit(); render(); });
 fit();

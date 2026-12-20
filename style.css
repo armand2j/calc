@@ -1,10 +1,10 @@
 /* Base */
 :root {
-  --bg: #000;
-  --key: #2b2d31;
-  --fn: #8e9299;
-  --op: #1fb8a6;
-  --txt: #fff
+  --color-background: #000;
+  --color-key: #2b2d31;
+  --color-function-key: #8e9299;
+  --color-operator-key: #ff9301;
+  --color-text: #fff
 }
 
 * {
@@ -16,10 +16,11 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: var(--bg);
-  color: var(--txt);
+  background: var(--color-background);
+  color: var(--color-text);
   overflow: hidden;
   font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
   -webkit-user-select: none;
   user-select: none;
   touch-action: manipulation
@@ -36,7 +37,7 @@ body {
 }
 
 /* Calculator */
-#app {
+#calculator {
   height: 100dvh;
   max-width: 480px;
   margin: 0 auto;
@@ -46,65 +47,58 @@ body {
   padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 16px)
 }
 
-#display {
+#calculator-display {
   flex: 1;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
   padding: 0 10px 14px;
-  font-weight: 300;
+  font-weight: 700;
   font-size: 84px;
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums
 }
 
-#keys {
+#calculator-keys {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px
+  gap: 8px
 }
 
-#keys button {
+#calculator-keys button {
   aspect-ratio: 1;
   border: 0;
-  border-radius: 24px;
-  background: var(--key);
-  color: var(--txt);
-  font: 400 32px/1 inherit;
+  border-radius: 64px;
+  background: var(--color-key);
+  color: var(--color-text);
+  font: 700 32px/1 inherit;
   font-family: inherit;
   transition: filter .12s
 }
 
-#keys button.fn {
-  background: var(--fn);
+#calculator-keys button.function-key {
+  background: var(--color-function-key);
   color: #000;
   font-size: 27px
 }
 
-#keys button.op {
-  background: var(--op);
-  font-size: 38px
+#calculator-keys button.operator-key {
+  background: var(--color-operator-key);
+  font-size: 42px
 }
 
-#keys button.op.on {
+#calculator-keys button.operator-key.selected {
   background: #fff;
-  color: var(--op)
+  color: var(--color-operator-key)
 }
 
-#keys button.wide {
-  grid-column: span 2;
-  aspect-ratio: auto;
-  text-align: left;
-  padding-left: 34px
-}
-
-#keys button:active {
+#calculator-keys button:active {
   filter: brightness(1.45)
 }
 
 /* Hidden settings panel */
-#set {
+#settings {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, .94);
@@ -117,11 +111,11 @@ body {
   user-select: auto
 }
 
-#set.open {
+#settings.open {
   display: flex
 }
 
-#set .box {
+#settings .settings-panel {
   width: 100%;
   max-width: 380px;
   background: #17181b;
@@ -130,28 +124,28 @@ body {
   padding: 20px
 }
 
-#set h2 {
+#settings h2 {
   margin: 0 0 4px;
   font-size: 19px;
-  font-weight: 600
+  font-weight: 700
 }
 
-#set p {
+#settings p {
   margin: 0 0 14px;
   font-size: 13px;
   line-height: 1.4;
   color: #a3a7ae
 }
 
-#set label {
+#settings label {
   display: block;
   font-size: 13px;
   color: #a3a7ae;
   margin: 12px 0 5px
 }
 
-#set select,
-#set input[type=text] {
+#settings select,
+#settings input[type=text] {
   width: 100%;
   padding: 11px 12px;
   border-radius: 10px;
@@ -159,10 +153,11 @@ body {
   background: #0c0d0f;
   color: #fff;
   font-size: 16px;
+  font-weight: 700;
   font-family: inherit
 }
 
-#set .row {
+#settings .settings-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -170,13 +165,13 @@ body {
   font-size: 15px
 }
 
-#set input[type=checkbox] {
+#settings input[type=checkbox] {
   width: 22px;
   height: 22px;
-  accent-color: var(--op)
+  accent-color: var(--color-operator-key)
 }
 
-#prev {
+#settings-preview {
   margin-top: 14px;
   padding: 11px 12px;
   border-radius: 10px;
@@ -185,20 +180,20 @@ body {
   font-variant-numeric: tabular-nums
 }
 
-#prev b {
-  font-weight: 600;
-  color: var(--op)
+#settings-preview b {
+  font-weight: 700;
+  color: var(--color-operator-key)
 }
 
-#done {
+#settings-done {
   margin-top: 16px;
   width: 100%;
   padding: 13px;
   border: 0;
   border-radius: 12px;
-  background: var(--op);
+  background: var(--color-operator-key);
   color: #fff;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   font-family: inherit
 }

@@ -17,59 +17,55 @@
 </head>
 
 <body>
-  <div id="app">
-    <div id="display">0</div>
-    <div id="keys">
-      <button class="fn" data-k="ac">AC</button><button class="fn" data-k="neg">±</button><button class="fn"
-        data-k="pct">%</button><button class="op" data-k="/">÷</button>
-      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op"
-        data-k="*">×</button>
-      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op"
-        data-k="-">−</button>
-      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op"
-        data-k="+">+</button>
-      <button class="wide" data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="=">=</button>
+  <div id="calculator">
+    <div id="calculator-display">0</div>
+    <div id="calculator-keys">
+      <button class="function-key" data-key="delete">⌫</button><button class="function-key" data-key="clear">AC</button><button class="function-key" data-key="percent">%</button><button class="operator-key" data-key="/">÷</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button class="operator-key" data-key="*">×</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button class="operator-key" data-key="-">−</button>
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button class="operator-key" data-key="+">+</button>
+      <button data-key="negate">⁺∕₋</button><button data-key="0">0</button><button data-key=".">.</button><button class="operator-key" data-key="=">=</button>
     </div>
   </div>
 
-  <div id="set">
-    <div class="box">
+  <div id="settings">
+    <div class="settings-panel">
       <h2>Force settings</h2>
       <p>While the force is on, pressing = after any operation shows your number instead of the real answer. Tap the
         display three times to open this panel.</p>
-      <div class="row"><span>Force on</span><input type="checkbox" id="armed"></div>
-      <label for="mode">Number to show</label>
-      <select id="mode">
+      <div class="settings-row"><span>Force on</span><input type="checkbox" id="force-enabled"></div>
+      <label for="force-mode">Number to show</label>
+      <select id="force-mode">
         <option value="date">Current date and time</option>
         <option value="fixed">Fixed number</option>
       </select>
-      <div id="dateOpts">
-        <label for="fmt">Format</label>
-        <select id="fmt">
+      <div id="date-options">
+        <label for="date-format">Format</label>
+        <select id="date-format">
           <option value="DDMMHHmm">Day Month Hour Minute</option>
           <option value="MMDDHHmm">Month Day Hour Minute</option>
           <option value="DDMMYYYY">Day Month Year</option>
           <option value="HHmm">Hour Minute</option>
         </select>
-        <label for="clock">Clock</label>
-        <select id="clock">
+        <label for="clock-format">Clock</label>
+        <select id="clock-format">
           <option value="24">24-hour</option>
           <option value="12">12-hour</option>
         </select>
-        <label for="offset">Minutes ahead (time to do the reveal)</label>
-        <select id="offset">
+        <label for="minute-offset">Minutes ahead (time to do the reveal)</label>
+        <select id="minute-offset">
           <option value="0">0</option>
           <option value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
         </select>
       </div>
-      <div id="fixedOpts">
-        <label for="fixed">Your number (up to 9 digits)</label>
-        <input type="text" id="fixed" inputmode="numeric" maxlength="9" autocomplete="off">
+      <div id="fixed-options">
+        <label for="fixed-number">Your number (up to 9 digits)</label>
+        <input type="text" id="fixed-number" inputmode="numeric" maxlength="9" autocomplete="off">
       </div>
-      <div id="prev"></div>
-      <button id="done" type="button">Done</button>
+      <div id="settings-preview"></div>
+      <button id="settings-done" type="button">Done</button>
     </div>
   </div>
 
