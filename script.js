@@ -85,5 +85,14 @@ $('set').addEventListener('input', () => {
   save(); syncSet();
 });
 $('done').addEventListener('click', () => $('set').classList.remove('open'));
-addEventListener('resize', render);
+/* iOS Home Screen mode reports a viewport shorter than the screen (by the status bar height),
+   which leaves an empty strip at the bottom. Stretch the page to the real screen height. */
+function fit() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const portrait = innerHeight > innerWidth;
+  const h = standalone && portrait ? Math.max(innerHeight, screen.height) + 'px' : '';
+  document.documentElement.style.height = document.body.style.height = $('app').style.height = h;
+}
+addEventListener('resize', () => { fit(); render(); });
+fit();
 render();
