@@ -4,7 +4,8 @@
   --color-key: #2b2d31;
   --color-function-key: #8e9299;
   --color-operator-key: #ff9301;
-  --color-text: #fff
+  --color-text: #fff;
+  --color-outline-key: #ffffff4d;
 }
 
 * {
@@ -62,25 +63,31 @@ body {
 
 #calculator-keys {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px
 }
 
 #calculator-keys button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
   aspect-ratio: 1;
   border: 0;
   border-radius: 64px;
   background: var(--color-key);
   color: var(--color-text);
   font: 700 32px/1 inherit;
+  font-size: 32px;
   font-family: inherit;
-  transition: filter .12s
+  transition: filter .12s;
+  border: 2px solid var(--color-outline-key);
 }
 
 #calculator-keys button.function-key {
   background: var(--color-function-key);
   color: #000;
-  font-size: 27px
+  font-size: 32px
 }
 
 #calculator-keys button.operator-key {
